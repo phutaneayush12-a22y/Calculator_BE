@@ -4,4 +4,11 @@ export const HTTP_ERROR_MESSAGE = {
   INTERNAL_SERVER_ERROR: 'An unexpected error occurred while processing your request.',
   DATABASE_CONNECTION_ERROR: 'Failed to connect to the database.',
   SAVE_FAILED: 'Failed to save calculation history.',
+
+  // DELETE error messages
+  INVALID_ID: 'Valid calculation id is required.',
+  CALCULATION_NOT_FOUND: 'Calculation history not found.',
+  DELETE_FAILED: 'Failed to delete calculation history.',
+  DELETE_ALL_FAILED: 'Failed to delete all calculation history.',
+  
 } as const;

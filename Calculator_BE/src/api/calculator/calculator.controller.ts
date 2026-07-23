@@ -12,30 +12,45 @@ export class CalculatorController {
    */
   public async storeCalculation(req: Request, res: Response): Promise<Response> {
     try {
+      console.log('BODY RECEIVED FROM FRONTEND:', req.body);
+
       const { operation, result }: ICalculationRequest = req.body;
 
       // 1. Validate request data
-      if (operation === undefined || operation === null || result === undefined || result === null) {
+      if (
+        operation === undefined ||
+        operation === null ||
+        result === undefined ||
+        result === null
+      ) {
         return res.status(HTTP_STATUS.BAD_REQUEST).json({
           message: HTTP_ERROR_MESSAGE.MISSING_FIELDS,
         });
       }
 
-      if (typeof operation !== 'string' || operation.trim() === '' || isNaN(Number(result))) {
+      if (
+        typeof operation !== 'string' ||
+        operation.trim() === '' ||
+        isNaN(Number(result))
+      ) {
         return res.status(HTTP_STATUS.BAD_REQUEST).json({
           message: HTTP_ERROR_MESSAGE.INVALID_DATA_TYPES,
         });
       }
 
-      // 2. Save operation and result to MySQL via service layer
-      await calculatorService.saveCalculation({ operation: operation.trim(), result: Number(result) });
+      // 2. Save operation and result to MySQL
+      await calculatorService.saveCalculation({
+        operation: operation.trim(),
+        result: Number(result),
+      });
 
-      // 3. Return exact success response requested by specification
+      // 3. Send success response
       return res.status(HTTP_STATUS.CREATED).json({
         message: HTTP_SUCCESS_MESSAGE.CALCULATION_SAVED,
       });
     } catch (error) {
-      console.error('❌ Error in storeCalculation:', error);
+      console.error('Error in storeCalculation:', error);
+
       return res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
         message: HTTP_ERROR_MESSAGE.SAVE_FAILED,
       });
